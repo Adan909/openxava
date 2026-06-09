@@ -2,21 +2,26 @@ package ni.edu.uam.Facturacion.model;
 
 import lombok.Getter;
 import lombok.Setter;
+import java.util.Collection;
 
-import javax.persistence.Entity;
-import javax.persistence.Table;
-import javax.persistence.Id;
+import org.openxava.annotations.ListProperties;
+import org.openxava.model.Identifiable;
+
+import javax.persistence.*;
+import java.util.Collection;
 
 
 @Entity
 @Table(name = "cliente")
 @Getter
 @Setter
-public class Cliente extends BaseEntity {
+public class Cliente extends Identifiable {
 
     private String nombre;
     private String apellido;
-    private String direccion;
+    @ElementCollection
+    @ListProperties("direccion,indicaciones,departamento.nombre,municipio.nombre")
+    private Collection<Direccion> direcciones;
     private String telefono;
 
 
